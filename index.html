@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדעים – בעלי חיים | כיתה ד'</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #2D5016;
+  --leaf: #4A7C2F;
+  --moss: #7AAF4A;
+  --lime: #B5D96A;
+  --earth: #6B4226;
+  --amber: #D4820A;
+  --gold: #F2B705;
+  --sky: #3B7CBD;
+  --water: #6DAFD4;
+  --cream: #F9F5E7;
+  --paper: #FFF8E7;
+  --bark: #8B5E3C;
+  --text: #2C1A0E;
+  --muted: #7A6650;
+  --white: #FFFFFF;
+  --shadow: rgba(45,80,22,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+/* ─── TOP BAR ─── */
+header {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--leaf) 60%, var(--moss) 100%);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+}
+.logo-circle {
+  width: 48px;
+  height: 48px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.header-title {
+  font-family: 'Fredoka One', cursive;
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.header-sub { font-size: 0.78rem; color: var(--lime); font-weight: 300; }
+.back-btn {
+  margin-right: auto;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.85rem;
+  display: none;
+  transition: background 0.2s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.3); }
+.back-btn.visible { display: block; }
+
+/* ─── HOME ─── */
+#home { padding: 24px 16px 40px; }
+.home-hero {
+  text-align: center;
+  padding: 20px 0 28px;
+}
+.home-hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.2rem;
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+.home-hero p { color: var(--muted); font-size: 1rem; }
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.topic-card {
+  background: var(--paper);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 20px 14px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 3px 12px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.topic-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+}
+.topic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px var(--shadow);
+  border-color: var(--moss);
+}
+.topic-emoji { font-size: 2.4rem; margin-bottom: 8px; display: block; }
+.topic-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--forest);
+  line-height: 1.3;
+}
+.topic-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Color strips per topic */
+.tc-1::before { background: var(--leaf); }
+.tc-2::before { background: var(--bark); }
+.tc-3::before { background: var(--amber); }
+.tc-4::before { background: #8B4513; }
+.tc-5::before { background: var(--water); }
+.tc-6::before { background: #5BA85A; }
+.tc-7::before { background: #C0702A; }
+.tc-8::before { background: #6BA3BE; }
+.tc-9::before { background: #B85C8A; }
+.tc-10::before { background: #4E8844; }
+.tc-11::before { background: #C84B31; }
+
+/* ─── TOPIC PAGE ─── */
+#topic-page { display: none; padding: 0 0 40px; }
+
+.topic-header {
+  background: var(--forest);
+  color: white;
+  padding: 20px 20px 16px;
+  margin-bottom: 0;
+}
+.topic-header-emoji { font-size: 2.8rem; }
+.topic-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  margin-top: 4px;
+}
+.topic-header p { font-size: 0.85rem; color: var(--lime); margin-top: 2px; }
+
+/* ─── MODE TABS ─── */
+.mode-tabs {
+  display: flex;
+  background: var(--leaf);
+  padding: 0 16px;
+  gap: 4px;
+  overflow-x: auto;
+}
+.mode-tab {
+  padding: 12px 18px;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.18s;
+  font-family: 'Heebo', sans-serif;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.mode-tab:hover { color: white; }
+.mode-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.mode-tab span { margin-left: 6px; }
+
+/* ─── CONTENT PANELS ─── */
+.content-panel { display: none; padding: 20px 16px; }
+.content-panel.active { display: block; }
+
+/* ─── SUMMARY ─── */
+.summary-card {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px var(--shadow);
+  border-right: 5px solid var(--moss);
+}
+.summary-card h3 {
+  color: var(--forest);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.summary-card p, .summary-card li {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.summary-card ul, .summary-card ol {
+  padding-right: 20px;
+  margin-top: 8px;
+}
+.summary-card li { margin-bottom: 4px; }
+.fact-box {
+  background: linear-gradient(135deg, #E8F5D0, #D4ECA8);
+  border: 1px solid var(--moss);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--forest);
+}
+.fact-box strong { color: var(--earth); }
+
+/* ─── PRESENTATION / SLIDES ─── */
+.slide-container { position: relative; min-height: 280px; }
+.slide {
+  display: none;
+  background: linear-gradient(145deg, var(--forest), var(--leaf));
+  border-radius: 20px;
+  padding: 28px 24px;
+  color: white;
+  min-height: 260px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeSlide 0.35s ease;
+}
+.slide.active { display: flex; flex-direction: column; justify-content: center; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.slide::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.slide-num {
+  font-size: 0.75rem;
+  color: var(--lime);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.slide h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+  color: var(--gold);
+}
+.slide p { font-size: 0.92rem; line-height: 1.7; color: rgba(255,255,255,0.92); }
+.slide ul { padding-right: 18px; }
+.slide li { font-size: 0.9rem; margin-bottom: 6px; color: rgba(255,255,255,0.9); line-height: 1.5; }
+.slide-emoji {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  font-size: 3.5rem;
+  opacity: 0.3;
+}
+.slide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.slide-btn {
+  background: var(--leaf);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: background 0.2s;
+}
+.slide-btn:hover { background: var(--forest); }
+.slide-btn:disabled { opacity: 0.4; cursor: default; }
+.slide-progress { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.progress-dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+.pdot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.pdot.active { background: var(--leaf); transform: scale(1.3); }
+
+/* ─── FLASHCARDS ─── */
+.flashcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.flip-card {
+  height: 160px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-front {
+  background: linear-gradient(145deg, var(--leaf), var(--forest));
+  color: white;
+  box-shadow: 0 4px 15px rgba(45,80,22,0.3);
+}
+.flip-back {
+  background: linear-gradient(145deg, var(--amber), #E8A010);
+  color: white;
+  transform: rotateY(180deg);
+  box-shadow: 0 4px 15px rgba(212,130,10,0.35);
+}
+.flip-front .q-emoji { font-size: 1.8rem; margin-bottom: 8px; }
+.flip-front .q-text { font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+.flip-back .a-text { font-size: 0.9rem; font-weight: 700; line-height: 1.5; }
+.flip-hint { font-size: 0.7rem; margin-top: 8px; opacity: 0.75; }
+
+/* ─── QUIZ ─── */
+.quiz-container { max-width: 640px; margin: 0 auto; }
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.quiz-progress {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.quiz-score-badge {
+  background: var(--gold);
+  color: var(--forest);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.question-card {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 18px var(--shadow);
+  margin-bottom: 16px;
+}
+.question-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.q-num {
+  font-size: 0.75rem;
+  color: var(--moss);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option-btn {
+  background: white;
+  border: 2px solid #E0D9CC;
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: right;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--moss);
+  background: #F0F7E5;
+}
+.option-btn.correct {
+  background: #E6F4DA;
+  border-color: #4A9E2F;
+  color: #2D6B1A;
+}
+.option-btn.wrong {
+  background: #FDECEA;
+  border-color: #E53935;
+  color: #B71C1C;
+}
+.option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #EEE8DC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.option-btn.correct .option-letter { background: #4A9E2F; color: white; }
+.option-btn.wrong .option-letter { background: #E53935; color: white; }
+.feedback-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.correct-fb {
+  background: #E6F4DA;
+  color: #2D6B1A;
+  border: 1px solid #4A9E2F;
+}
+.feedback-box.wrong-fb {
+  background: #FDECEA;
+  color: #B71C1C;
+  border: 1px solid #E53935;
+}
+.next-q-btn {
+  background: var(--leaf);
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-top: 14px;
+  display: none;
+  transition: background 0.2s;
+}
+.next-q-btn:hover { background: var(--forest); }
+.next-q-btn.visible { display: block; }
+
+/* Quiz Results */
+.quiz-results {
+  text-align: center;
+  padding: 30px 20px;
+  display: none;
+}
+.quiz-results.show { display: block; }
+.result-emoji { font-size: 4rem; margin-bottom: 12px; }
+.result-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--forest);
+  margin-bottom: 8px;
+}
+.result-score {
+  font-size: 1.3rem;
+  color: var(--amber);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.retry-btn {
+  background: var(--leaf);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.retry-btn:hover { background: var(--forest); }
+
+/* ─── NOTEBOOKLM SECTION ─── */
+.nlm-section {
+  max-width: 820px;
+  margin: 28px auto 0;
+  padding: 0 16px 32px;
+}
+.nlm-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.15rem;
+  color: var(--forest);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 2px dashed #D4C9B0;
+  padding-top: 20px;
+}
+.nlm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 12px;
+}
+.nlm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 12px 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+.nlm-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(0,0,0,0.2); }
+.nlm-pres  { background: linear-gradient(145deg, #1A5276, #2E86C1); }
+.nlm-guide { background: linear-gradient(145deg, #1E8449, #27AE60); }
+.nlm-cards { background: linear-gradient(145deg, #6C3483, #9B59B6); }
+.nlm-quiz  { background: linear-gradient(145deg, #B7770D, #F39C12); }
+.nlm-quiz2 { background: linear-gradient(145deg, #B03A2E, #E74C3C); }
+.nlm-icon { font-size: 2.2rem; margin-bottom: 8px; }
+.nlm-card-title { color: white; font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+.nlm-card-sub { color: rgba(255,255,255,0.75); font-size: 0.72rem; margin-bottom: 10px; }
+.nlm-badge {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Progress bar */
+.quiz-progress-bar {
+  height: 6px;
+  background: #E0D9CC;
+  border-radius: 3px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--moss), var(--leaf));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-circle">🔬</div>
+    <div>
+      <div class="header-title">מדעים – בעלי חיים</div>
+      <div class="header-sub">כיתה ד' | לקראת המבחן</div>
+    </div>
+    <button class="back-btn" id="backBtn" onclick="goHome()">← חזרה</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="home">
+  <div class="home-hero">
+    <h1>🌿 בחר נושא ללמידה</h1>
+    <p>סיכום · מצגת · כרטיסיות · מבחן</p>
+  </div>
+  <div class="topics-grid">
+    <div class="topic-card tc-1" onclick="openTopic(0)">
+      <span class="topic-emoji">🐾</span>
+      <div class="topic-name">מיון בעלי החיים</div>
+      <div class="topic-sub">חוליות / חסרי חוליות</div>
+    </div>
+    <div class="topic-card tc-2" onclick="openTopic(1)">
+      <span class="topic-emoji">🐌</span>
+      <div class="topic-name">חסרי חוליות</div>
+      <div class="topic-sub">רכיכות ופרוקי רגליים</div>
+    </div>
+    <div class="topic-card tc-3" onclick="openTopic(2)">
+      <span class="topic-emoji">🐛</span>
+      <div class="topic-name">חרקים</div>
+      <div class="topic-sub">6 רגליים, 3 חלקי גוף</div>
+    </div>
+    <div class="topic-card tc-4" onclick="openTopic(3)">
+      <span class="topic-emoji">🕷️</span>
+      <div class="topic-name">עכבישנים</div>
+      <div class="topic-sub">8 רגליים, עקרבים ועכבישים</div>
+    </div>
+    <div class="topic-card tc-5" onclick="openTopic(4)">
+      <span class="topic-emoji">🐟</span>
+      <div class="topic-name">דגים</div>
+      <div class="topic-sub">קשקשים, זימים, סנפירים</div>
+    </div>
+    <div class="topic-card tc-6" onclick="openTopic(5)">
+      <span class="topic-emoji">🐸</span>
+      <div class="topic-name">דו-חיים</div>
+      <div class="topic-sub">צפרדע, סלמנדרה, טריטון</div>
+    </div>
+    <div class="topic-card tc-7" onclick="openTopic(6)">
+      <span class="topic-emoji">🦎</span>
+      <div class="topic-name">זוחלים</div>
+      <div class="topic-sub">נחשים, לטאות, צבים</div>
+    </div>
+    <div class="topic-card tc-8" onclick="openTopic(7)">
+      <span class="topic-emoji">🦅</span>
+      <div class="topic-name">עופות</div>
+      <div class="topic-sub">נוצות, מקור, ביצים קשות</div>
+    </div>
+    <div class="topic-card tc-9" onclick="openTopic(8)">
+      <span class="topic-emoji">🦁</span>
+      <div class="topic-name">יונקים</div>
+      <div class="topic-sub">שיער, הנקה, לידה חיה</div>
+    </div>
+    <div class="topic-card tc-10" onclick="openTopic(9)">
+      <span class="topic-emoji">🌱</span>
+      <div class="topic-name">אקולוגיה</div>
+      <div class="topic-sub">מערכות יחסים, מזון, גללים</div>
+    </div>
+    <div class="topic-card tc-11" onclick="openTopic(10)">
+      <span class="topic-emoji">🌍</span>
+      <div class="topic-name">האדם והסביבה</div>
+      <div class="topic-sub">השפעה ושמירת טבע</div>
+    </div>
+    <div class="topic-card tc-12" onclick="openTopic(11)" style="border: 2px solid var(--gold); background: linear-gradient(145deg, #FFFDE7, #FFF8E7);">
+      <span class="topic-emoji">🏆</span>
+      <div class="topic-name" style="color: var(--amber);">חידון כללי</div>
+      <div class="topic-sub">15 שאלות על כל החומר</div>
+    </div>
+  </div>
+
+  <!-- NotebookLM Section -->
+  <div class="nlm-section">
+    <div class="nlm-title">
+      <span>✨</span> חומרי לימוד נוספים מ-NotebookLM
+    </div>
+    <div class="nlm-grid">
+      <a class="nlm-card nlm-pres" href="https://notebooklm.google.com/notebook/ba218295-3219-4caa-8c61-27be45b53b95/artifact/8388d684-8195-4ecf-aeb2-7724d45a6089?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" target="_blank">
+        <div class="nlm-icon">🎬</div>
+        <div class="nlm-card-title">מצגת סיכום</div>
+        <div class="nlm-card-sub">כל החומר בשקופיות</div>
+        <div class="nlm-badge">פתח ↗</div>
+      </a>
+      <a class="nlm-card nlm-guide" href="https://notebooklm.google.com/notebook/ba218295-3219-4caa-8c61-27be45b53b95/artifact/8bdaf1e8-96b4-42b3-bf0a-3624c506ac95?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" target="_blank">
+        <div class="nlm-icon">📓</div>
+        <div class="nlm-card-title">יומן החוקרים</div>
+        <div class="nlm-card-sub">המדריך המושלם למבחן</div>
+        <div class="nlm-badge">פתח ↗</div>
+      </a>
+      <a class="nlm-card nlm-cards" href="https://notebooklm.google.com/notebook/ba218295-3219-4caa-8c61-27be45b53b95/artifact/a84950ad-ae64-49a1-b3a5-cf40195af3f2?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" target="_blank">
+        <div class="nlm-icon">🃏</div>
+        <div class="nlm-card-title">כרטיסיות חיות</div>
+        <div class="nlm-card-sub">כרטיסיות לשינון</div>
+        <div class="nlm-badge">פתח ↗</div>
+      </a>
+      <a class="nlm-card nlm-quiz" href="https://notebooklm.google.com/notebook/ba218295-3219-4caa-8c61-27be45b53b95/artifact/1133bf68-874b-43e2-8952-c3e8a085a05e?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" target="_blank">
+        <div class="nlm-icon">✏️</div>
+        <div class="nlm-card-title">חידון חיות 1</div>
+        <div class="nlm-card-sub">בחן את עצמך</div>
+        <div class="nlm-badge">פתח ↗</div>
+      </a>
+      <a class="nlm-card nlm-quiz2" href="https://notebooklm.google.com/notebook/ba218295-3219-4caa-8c61-27be45b53b95/artifact/6bde7a51-9d25-4481-99ac-ffad88c6a68b?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_2&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_2_" target="_blank">
+        <div class="nlm-icon">🎯</div>
+        <div class="nlm-card-title">חידון חיות 2</div>
+        <div class="nlm-card-sub">עוד שאלות לאימון</div>
+        <div class="nlm-badge">פתח ↗</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TOPIC PAGE -->
+<div id="topic-page">
+  <div class="topic-header">
+    <div class="topic-header-emoji" id="topicEmoji"></div>
+    <h2 id="topicTitle"></h2>
+    <p id="topicSub"></p>
+  </div>
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="switchMode('summary',this)"><span>📖</span> סיכום</button>
+    <button class="mode-tab" onclick="switchMode('slides',this)"><span>🎬</span> מצגת</button>
+    <button class="mode-tab" onclick="switchMode('cards',this)"><span>🃏</span> כרטיסיות</button>
+    <button class="mode-tab" onclick="switchMode('quiz',this)"><span>✏️</span> מבחן</button>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="content-panel active" id="panel-summary"></div>
+  <!-- SLIDES -->
+  <div class="content-panel" id="panel-slides"></div>
+  <!-- CARDS -->
+  <div class="content-panel" id="panel-cards"></div>
+  <!-- QUIZ -->
+  <div class="content-panel" id="panel-quiz"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+
+const TOPICS = [
+// 0 – מיון
+{
+  emoji: '🐾', name: 'מיון בעלי החיים', sub: 'עולם בעל חיים – חוליות וחסרי חוליות',
+  summary: `
+    <div class="summary-card">
+      <h3>🌍 ממלכת בעלי החיים</h3>
+      <p>בעולם יש מגוון עצום של בעלי חיים: גדולים וקטנים, שעירים וחלקים, מטילי ביצים ומשריצים, שחיינים ועופים ועוד.</p>
+      <p>המיון מאפשר לנו לשמור על הסדר ולהתנהל בחיי היום-יום. ממלכת בעלי החיים גדולה ומגוונת, ומדענים מיינים אותה על פי מאפיינים משותפים.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🦴 חוליות מול חסרי חוליות</h3>
+      <p>אחת הדרכים הראשיות למיין בעלי חיים היא לפי <strong>עמוד השדרה</strong>:</p>
+      <ul>
+        <li><strong>בעלי חוליות</strong> – יש להם עמוד שדרה פנימי (שלד עצמות). דגים, דו-חיים, זוחלים, עופות ויונקים.</li>
+        <li><strong>חסרי חוליות</strong> – אין להם עמוד שדרה. לחלקם יש גוף רך; לחלקם יש שלד חיצוני או קונכייה. חרקים, עכבישנים, רכיכות ועוד.</li>
+      </ul>
+      <div class="fact-box">💡 <strong>כדאי לדעת:</strong> גם לבני אדם וגם לנחשים ולג'ירפות יש אותו מספר חוליות בצוואר – 7!</div>
+    </div>
+    <div class="summary-card">
+      <h3>📊 מחלקות בעלי החוליות</h3>
+      <ul>
+        <li>🐟 <strong>דגים</strong> – חיים רק במים, קשקשים, זימים, סנפירים</li>
+        <li>🐸 <strong>דו-חיים</strong> – מתחילים במים, בוגרים ביבשה</li>
+        <li>🦎 <strong>זוחלים</strong> – קשקשים יבשים, ביצים ביבשה</li>
+        <li>🦅 <strong>עופות</strong> – נוצות, מקור, ביצים קשות</li>
+        <li>🦁 <strong>יונקים</strong> – שיער/פרווה, מניקות בחלב, לידה חיה</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'ממלכת בעלי החיים', content: 'העולם מלא בבעלי חיים מדהימים! מהזבוב הקטן ביותר ועד הלווייתן הכחול – כולם חלק ממשפחת בעלי החיים.', emoji: '🐾', points: null },
+    { title: 'יש חוליות או אין?', content: 'הדרך הראשית למיין בעלי חיים: האם יש להם עמוד שדרה?', emoji: '🦴', points: ['בעלי חוליות – עמוד שדרה פנימי: דגים, דו-חיים, זוחלים, עופות, יונקים', 'חסרי חוליות – אין עמוד שדרה: חרקים, עכבישים, שבלולים, תמנונים ועוד'] },
+    { title: '5 מחלקות בעלי חוליות', content: null, emoji: '📋', points: ['🐟 דגים – חיים במים, נושמים בזימים', '🐸 דו-חיים – יצירים בין מים ליבשה', '🦎 זוחלים – קשקשים יבשים, דם קר', '🦅 עופות – נוצות, מקור, ביצים קשות', '🦁 יונקים – שיער, הנקה, לידה חיה'] },
+    { title: 'למה חשוב מיון?', content: 'המיון עוזר לנו להבין את הטבע: לטפל בחיות חולות, להגן על מינים בסכנת הכחדה, וללמוד על הקשר בין יצורים חיים.', emoji: '🔬', points: null },
+  ],
+  cards: [
+    { q: 'מה ההבדל בין בעל חוליות לחסר חוליות?', a: 'בעל חוליות: יש עמוד שדרה פנימי. חסר חוליות: אין עמוד שדרה.', emoji: '🦴' },
+    { q: 'כמה מחלקות יש לבעלי החוליות?', a: '5 מחלקות: דגים, דו-חיים, זוחלים, עופות, יונקים', emoji: '5️⃣' },
+    { q: 'אילו בעלי חיים שייכים לחסרי חוליות?', a: 'חרקים, עכבישנים, שבלולים, תמנונים, סרטנים ועוד', emoji: '🐌' },
+    { q: 'מה המאפיין של יונקים?', a: 'שיער/פרווה, לידה חיה, הנקה בחלב, נשימה בריאות', emoji: '🦁' },
+    { q: 'מה המשותף לצפרדע, סלמנדרה וטריטון?', a: 'כולם דו-חיים – מתחילים במים ועוברים ליבשה בבגרות', emoji: '🐸' },
+    { q: 'כמה חוליות בצוואר לג׳ירפה?', a: '7 – כמו לאדם! לכל היונקים יש 7 חוליות צוואר', emoji: '🦒' },
+  ],
+  quiz: [
+    { q: 'לאיזו קבוצה שייך הכריש?', opts: ['חסרי חוליות', 'דגים', 'זוחלים', 'יונקים'], ans: 1, exp: 'הכריש הוא דג – יש לו זימים, קשקשים, וחי במים.' },
+    { q: 'מה נכון לגבי חסרי חוליות?', opts: ['יש להם עמוד שדרה', 'הם נושמים בזימים', 'אין להם עמוד שדרה', 'כולם חיים במים'], ans: 2, exp: 'חסרי חוליות מאופיינים בהיעדר עמוד שדרה.' },
+    { q: 'כמה מחלקות יש לבעלי החוליות?', opts: ['3', '4', '5', '6'], ans: 2, exp: 'דגים, דו-חיים, זוחלים, עופות, יונקים – 5 מחלקות.' },
+    { q: 'מהו המאפיין המשותף לנחש, לטאה וצב?', opts: ['הם יונקים', 'הם זוחלים', 'הם דו-חיים', 'הם חסרי חוליות'], ans: 1, exp: 'נחש, לטאה וצב הם זוחלים – גוף קשקשים, ביצים ביבשה.' },
+    { q: 'מי שייך לחסרי חוליות?', opts: ['דולפין', 'נחש', 'חרק', 'ציפור'], ans: 2, exp: 'חרקים הם חסרי חוליות – אין להם עמוד שדרה.' },
+  ]
+},
+// 1 – חסרי חוליות
+{
+  emoji: '🐌', name: 'חסרי חוליות', sub: 'רכיכות ופרוקי רגליים',
+  summary: `
+    <div class="summary-card">
+      <h3>🐌 קבוצת חסרי החוליות</h3>
+      <p>חסרי חוליות הם בעלי חיים <strong>ללא עמוד שדרה</strong>. הם מחולקים לשתי מערכות עיקריות:</p>
+      <ul>
+        <li><strong>מערכת הרכיכות</strong> – גוף רך וללא שלד. לרוב מוגנים על ידי קונכייה (כמו שבלול). חיים במים, ביבשה, ולעיתים בשני. דוגמאות: שבלול, חשופית-זרית, שבלול הגינה.</li>
+        <li><strong>מערכת פרוקי הרגליים</strong> – הגוף מחולק לפרקים, רגליים מפרקות. כוללת: חרקים ועכבישנים.</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🐚 מאפיינים של רכיכות</h3>
+      <ul>
+        <li>גוף רך וללא שלד עצמות</li>
+        <li>לרוב יש קונכייה מגנה</li>
+        <li>רוב הרכיכות חיות בים, אך יש גם ביבשה</li>
+        <li>חיים גם בסביבה לחה</li>
+      </ul>
+      <div class="fact-box">💡 <strong>ידעת?</strong> התמנון הוא גם רכיכה! גוף רך ללא קונכייה, עם 8 זרועות.</div>
+    </div>
+    <div class="summary-card">
+      <h3>🦂 פרוקי רגליים</h3>
+      <p>פרוקי הרגליים הם המחלקה הגדולה ביותר בממלכת בעלי החיים! הם מתחלקים ל:</p>
+      <ul>
+        <li><strong>חרקים</strong> – 6 רגליים, 3 חלקי גוף, מחושים</li>
+        <li><strong>עכבישנים</strong> – 8 רגליים, 2 חלקי גוף (ראש-חזה + בטן)</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'חסרי חוליות – מי הם?', content: 'בעלי חיים ללא עמוד שדרה. הם חיים בים, ביבשה ובאוויר!', emoji: '🐌', points: ['מערכת הרכיכות – גוף רך, לרוב עם קונכייה', 'מערכת פרוקי רגליים – גוף מפרקים, רגליים מפרקות'] },
+    { title: 'מערכת הרכיכות', content: 'גוף רך, לרוב מוגן בקונכייה. חיים ביבשה ובים.', emoji: '🐚', points: ['שבלול גינה – חי ביבשה', 'חשופית-זרית – ללא קונכייה', 'תמנון – רכיכה ימית ללא קונכייה', 'קיפוד ים – חי בים'] },
+    { title: 'מערכת פרוקי הרגליים', content: 'הגדולה ביותר! גוף מחולק לפרקים.', emoji: '🦟', points: ['חרקים – 6 רגליים, 3 חלקי גוף, מחושים', 'עכבישנים – 8 רגליים, 2 חלקי גוף', 'סרטנים, לנגוסטות ועוד'] },
+  ],
+  cards: [
+    { q: 'מה מאפיין רכיכות?', a: 'גוף רך ללא שלד, לרוב עם קונכייה מגנה', emoji: '🐚' },
+    { q: 'אילו שתי קבוצות יש לחסרי חוליות?', a: 'מערכת הרכיכות ומערכת פרוקי הרגליים', emoji: '🔀' },
+    { q: 'כמה חלקי גוף לחרק?', a: '3 חלקים: ראש, חזה, בטן', emoji: '🐜' },
+    { q: 'כמה רגליים לעכביש?', a: '8 רגליים (4 זוגות)', emoji: '🕷️' },
+    { q: 'האם תמנון הוא רכיכה?', a: 'כן! תמנון הוא רכיכה ימית ללא קונכייה, עם 8 זרועות', emoji: '🐙' },
+    { q: 'מה ההבדל בין חרק לעכביש?', a: 'חרק: 6 רגליים, 3 חלקי גוף. עכביש: 8 רגליים, 2 חלקי גוף', emoji: '⚖️' },
+  ],
+  quiz: [
+    { q: 'כמה רגליים לחרק?', opts: ['4', '6', '8', '10'], ans: 1, exp: 'לכל חרק יש 6 רגליים, מחולקות ל-3 זוגות.' },
+    { q: 'מה מאפיין את מערכת הרכיכות?', opts: ['6 רגליים', 'גוף מפרקים', 'גוף רך ולרוב קונכייה', '8 רגליים'], ans: 2, exp: 'רכיכות מאופיינות בגוף רך, ולרוב יש להן קונכייה מגנה.' },
+    { q: 'לאיזו קבוצה שייך העקרב?', opts: ['חרקים', 'רכיכות', 'עכבישנים', 'דגים'], ans: 2, exp: 'העקרב הוא עכבישן – 8 רגליים, 2 חלקי גוף.' },
+    { q: 'מי מביניהם הוא רכיכה?', opts: ['נמלה', 'שבלול', 'עכביש', 'יתוש'], ans: 1, exp: 'שבלול הוא רכיכה – גוף רך עם קונכייה.' },
+    { q: 'פרוקי רגליים הם הקבוצה...', opts: ['הנדירה ביותר', 'הגדולה ביותר', 'הקטנה ביותר', 'הנעלמת'], ans: 1, exp: 'פרוקי רגליים הם המחלקה הגדולה ביותר בממלכת בעלי החיים!' },
+  ]
+},
+// 2 – חרקים
+{
+  emoji: '🐛', name: 'חרקים', sub: 'המחלקה הגדולה ביותר',
+  summary: `
+    <div class="summary-card">
+      <h3>🐝 מחלקת החרקים</h3>
+      <p>מחלקת החרקים היא המחלקה הגדולה ביותר בממלכת בעלי החיים. יש מעל <strong>מיליון מינים</strong> מתועדים!</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפייני חרקים</h3>
+      <ul>
+        <li><strong>גוף מחולק ל-3 חלקים:</strong> ראש, חזה, בטן (עטוף בשלד חיצוני)</li>
+        <li><strong>6 רגליים</strong> – יוצאות מהחזה, 3 זוגות</li>
+        <li><strong>זוג מחושים</strong></li>
+        <li><strong>לרוב</strong> 2 זוגות כנפיים, לעיתים זוג אחד, ולעיתים אין כנפיים</li>
+        <li>חרקים מתפתחים בדרך של <strong>גלגול</strong></li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🦋 גלגול חרקים</h3>
+      <p>רוב החרקים עוברים גלגול: ביצה → זחל → גולם → בוגר. כדוגמה: הפרפר.</p>
+      <div class="fact-box">⚠️ <strong>שימו לב:</strong> קרצית, עקרב ועכביש הם <strong>לא</strong> חרקים! הם עכבישנים (8 רגליים).</div>
+    </div>
+    <div class="summary-card">
+      <h3>🌿 חרקים בסביבה</h3>
+      <ul>
+        <li><strong>הדבורה</strong> – מאביקה פרחים, מייצרת דבש</li>
+        <li><strong>הפרפר</strong> – מאביק פרחים</li>
+        <li><strong>הנמלה</strong> – מפרקת חומר אורגני</li>
+        <li><strong>היתוש</strong> – יכול להעביר מחלות</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני חרקים', content: null, emoji: '🐝', points: ['6 רגליים – 3 זוגות, יוצאות מהחזה', '3 חלקי גוף – ראש, חזה, בטן', 'זוג מחושים', 'לרוב כנפיים', 'שלד חיצוני'] },
+    { title: 'גלגול חרקים', content: 'רוב החרקים עוברים תהליך מדהים של שינוי צורה!', emoji: '🦋', points: ['ביצה → זחל → גולם → בוגר', 'הגולם: שלב שבו החרק "משנה" את עצמו', 'פרפר, דבורה, חיפושית – כולם עוברים גלגול'] },
+    { title: 'חרקים חשובים בטבע', content: null, emoji: '🌺', points: ['דבורה – מאביקה פרחים, מייצרת דבש', 'פרפר – גם הוא מאביק', 'נמלה – מפרקת חומרים אורגניים', 'יתוש – לצערנו, יכול להעביר מחלות'] },
+    { title: 'חרק או לא?', content: 'לא כל "חרק" שנראה לנו חרק הוא חרק! כלל ברזל: ספור את הרגליים!', emoji: '🔢', points: ['6 רגליים = חרק', '8 רגליים = עכבישן (עכביש, עקרב, קרצית)', 'עכבישנים לא חרקים!'] },
+  ],
+  cards: [
+    { q: 'כמה חלקי גוף לחרק ומה הם?', a: '3 חלקים: ראש, חזה, בטן', emoji: '🐜' },
+    { q: 'מה גלגול חרקים?', a: 'תהליך התפתחות: ביצה → זחל → גולם → בוגר', emoji: '🦋' },
+    { q: 'כמה רגליים לחרק?', a: '6 רגליים (3 זוגות)', emoji: '6️⃣' },
+    { q: 'האם עכביש הוא חרק?', a: 'לא! עכביש הוא עכבישן – 8 רגליים ו-2 חלקי גוף', emoji: '🕷️' },
+    { q: 'מה תפקיד הדבורה בטבע?', a: 'מאביקה פרחים – מעבירה אבקה ומאפשרת להם להתרבות', emoji: '🍯' },
+    { q: 'מה שלד חיצוני בחרקים?', a: 'שכבת קשיות שמגנה על גוף החרק מבחוץ, כמו שריון', emoji: '🛡️' },
+  ],
+  quiz: [
+    { q: 'כמה רגליים לחרק?', opts: ['4', '6', '8', '12'], ans: 1, exp: 'לכל חרק יש בדיוק 6 רגליים.' },
+    { q: 'מה הסדר הנכון של גלגול חרקים?', opts: ['זחל←ביצה←גולם←בוגר', 'ביצה←זחל←גולם←בוגר', 'גולם←ביצה←זחל←בוגר', 'בוגר←גולם←זחל←ביצה'], ans: 1, exp: 'הגלגול: ביצה ← זחל ← גולם ← בוגר.' },
+    { q: 'מי מביניהם אינו חרק?', opts: ['פרפר', 'נמלה', 'עכביש', 'יתוש'], ans: 2, exp: 'עכביש הוא עכבישן (8 רגליים), לא חרק!' },
+    { q: 'ל-3 חלקי גוף של חרק קוראים:', opts: ['ראש-חזה-זנב', 'ראש-חזה-בטן', 'ראש-בטן-זנב', 'ראש-כנף-בטן'], ans: 1, exp: 'חרק מחולק ל: ראש, חזה, בטן.' },
+    { q: 'מה תפקיד הדבורה בטבע?', opts: ['ביצור דבש בלבד', 'נגיסת עצים', 'האבקת פרחים וייצור דבש', 'ציד חרקים אחרים'], ans: 2, exp: 'הדבורה מאביקה פרחים ומייצרת דבש – חיונית לשמירת הטבע.' },
+  ]
+},
+// 3 – עכבישנים
+{
+  emoji: '🕷️', name: 'עכבישנים', sub: 'עכבישים, עקרבים וקרציות',
+  summary: `
+    <div class="summary-card">
+      <h3>🕷️ מחלקת העכבישנים</h3>
+      <p>עכבישים ועקרבים שייכים למחלקת העכבישנים, שגם היא חלק מפרוקי הרגליים.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפיינים</h3>
+      <ul>
+        <li>לכל עכבישן <strong>8 רגליים</strong> (4 זוגות)</li>
+        <li>לעכבישנים יש 3–6 זוגות עיניים (איברי ראייה)</li>
+        <li>גוף מחולק ל-2 חלקים: <strong>ראשחזה</strong> ו<strong>בטן</strong></li>
+        <li>הראש והחזה מאוחדים יחד</li>
+        <li>יש להם זוג <strong>איברי חישה</strong> שנפתחו לצבתות</li>
+        <li>בקצה הבטן יש לעיתים <strong>תארוכות</strong> לעוקץ</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🦂 עקרב חום ואלמנה שחורה</h3>
+      <p>בישראל יש רק 2 מיני עכבישים הנחשבים מסוכנים לאדם:</p>
+      <ul>
+        <li><strong>ארסן חום:</strong> גדול, 8 רגליים ארוכות. הכתם הזיהוי הוא <strong>כתם חום</strong> בצורת כינור על הראשחזה.</li>
+        <li><strong>אלמנה שחורה:</strong> קטנה יחסית. רק הנקבה היא ממש שחורה – הבטן שלה עגולה וקטנה.</li>
+      </ul>
+      <div class="fact-box">⚠️ אם פוגשים עכביש – מתרחקים ולא נוגעים!</div>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני עכבישנים', content: null, emoji: '🕷️', points: ['8 רגליים (4 זוגות)', 'גוף 2 חלקים: ראשחזה + בטן', 'ללא מחושים (בניגוד לחרקים)', '3-6 זוגות עיניים', 'איברי חישה מיוחדים'] },
+    { title: 'רשתות עכביש', content: 'רשת העכביש – כלי הציד המדהים ביותר בטבע!', emoji: '🕸️', points: ['רשת סבך – חוטי ערבוביה, לא דביקים', 'רשת גלגל – יפה, עגולה, לציד חרקים', 'רשת ערסל – כמו ערסל בין עצים', 'רשת משפך – בצורת משפך סביב קורים'] },
+    { title: 'עכבישים מסוכנים בישראל', content: 'בישראל יש רק 2 מינים מסוכנים:', emoji: '⚠️', points: ['ארסן חום – כתם בצורת כינור על הגב', 'אלמנה שחורה – נקבה בלבד שחורה, בטן קטנה', 'אם פוגשים עכביש – מתרחקים!'] },
+    { title: 'עקרב צהוב', content: null, emoji: '🦂', points: ['הנפוץ ביותר בישראל', 'עוקץ בקצה הבטן', 'ציד בלילה', 'יש לו איברי חישה מיוחדים לזיהוי רטט'] },
+  ],
+  cards: [
+    { q: 'כמה רגליים לעכביש?', a: '8 רגליים (4 זוגות)', emoji: '🕷️' },
+    { q: 'ל-2 חלקי גוף של עכבישן קוראים?', a: 'ראשחזה (ראש+חזה מאוחדים) ובטן', emoji: '🔀' },
+    { q: 'מה ארסן חום?', a: 'עכביש מסוכן עם כתם בצורת כינור על הגב', emoji: '🎻' },
+    { q: 'מה ההבדל בין חרק לעכבישן?', a: 'חרק: 6 רגליים, 3 חלקים. עכבישן: 8 רגליים, 2 חלקים', emoji: '⚖️' },
+    { q: 'מה רשת גלגל?', a: 'רשת עגולה לציד חרקים – החרק נוגע ונלכד בדביקות הרשת', emoji: '🕸️' },
+    { q: 'האם עקרב הוא חרק?', a: 'לא! עקרב הוא עכבישן – 8 רגליים', emoji: '🦂' },
+  ],
+  quiz: [
+    { q: 'כמה רגליים לעכביש?', opts: ['6', '8', '10', '4'], ans: 1, exp: 'עכבישנים מאופיינים ב-8 רגליים (4 זוגות).' },
+    { q: 'מה מאפיין ארסן חום?', opts: ['3 עיניים', 'כתם בצורת כינור', 'בטן צהובה', '6 רגליים'], ans: 1, exp: 'ארסן חום מזוהה ע"י כתם בצורת כינור על הראשחזה.' },
+    { q: 'לאיזו קבוצה שייכת הקרצית?', opts: ['חרקים', 'דגים', 'עכבישנים', 'זוחלים'], ans: 2, exp: 'קרצית היא עכבישן – 8 רגליים.' },
+    { q: 'כמה חלקי גוף לעכביש?', opts: ['1', '2', '3', '4'], ans: 1, exp: 'לעכביש 2 חלקי גוף: ראשחזה ובטן.' },
+    { q: 'מה ההבדל העיקרי בין חרק לעכביש?', opts: ['העכביש גדול יותר', 'חרק: 6 רגליים; עכביש: 8 רגליים', 'לחרק אין עיניים', 'העכביש טס'], ans: 1, exp: 'ההבדל הבולט: 6 רגליים לחרק, 8 רגליים לעכביש.' },
+  ]
+},
+// 4 – דגים
+{
+  emoji: '🐟', name: 'דגים', sub: 'המחלקה המגוונת ביותר',
+  summary: `
+    <div class="summary-card">
+      <h3>🐟 מחלקת הדגים</h3>
+      <p>מחלקת הדגים היא המגוונת ביותר בקבוצת בעלי החוליות – מדענים גילו יותר מ-33,000 מיני דגים!</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפיינים</h3>
+      <ul>
+        <li>כל הדגים חיים <strong>במים בלבד</strong> ונושמים לאורך כל חייהם בזימים</li>
+        <li>חלקם מטילים ביצים ולחלקם משריצים חיים</li>
+        <li>לרוב הדגים יש <strong>קשקשים</strong></li>
+        <li>הסנפירים עוזרים בכיוון ויציאה בתנועה</li>
+        <li>לרוב הדגים יש קשקשים</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🐠 חלקי גוף דג</h3>
+      <ul>
+        <li>קשקשים</li>
+        <li>סנפיר זנב, סנפיר גב, סנפיר חזה, סנפיר נחיר, סנפיר צד</li>
+        <li>עין</li>
+        <li>פה</li>
+        <li>מכסה זימים</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>💨 כיצד דגים נושמים?</h3>
+      <p>דגים נושמים באמצעות <strong>זימים</strong>. הם ממלאים מים בפה ודוחפים אותם דרך הזימים. החמצן נקלט בזימים ועובר אל הדם. המים יוצאים מפתח הזימים (שבדרך כלל מכוסה במכסה הזימים).</p>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני דגים', content: null, emoji: '🐟', points: ['חיים רק במים', 'נושמים בזימים לאורך כל חייהם', 'לרוב גוף מכוסה קשקשים', 'חלקם מטילים ביצים, חלקם משריצים', 'לרוב יש סנפירים לתנועה'] },
+    { title: 'חלקי גוף הדג', content: 'לדג יש חלקים מיוחדים שעוזרים לו לשחות ולחיות במים:', emoji: '🐠', points: ['קשקשים – מגנים על הגוף', 'זימים – לנשימה', 'סנפירים – לתנועה ושיווי משקל', 'שלפוחית שחייה – עוזרת לצוף', 'קו הצד – מחישן רטט ותנועה'] },
+    { title: 'כיצד דגים נושמים?', content: null, emoji: '💧', points: ['מים נכנסים דרך הפה', 'החמצן נקלט בזימים', 'המים יוצאים מחוץ הזימים', 'הדגים "שותים" אוויר מהמים!'] },
+    { title: 'מגוון הדגים', content: 'מעל 33,000 מיני דגים! מהזחל הקטן ביותר ועד הלווייתן הכחול.', emoji: '🌊', points: ['פסון מרהיב – דג ים צבעוני', 'קרס זהב – דג נוי מפורסם', 'כריש – טורף הים', 'תוכי ים – אוכל אלמוגים'] },
+  ],
+  cards: [
+    { q: 'במה דגים נושמים?', a: 'בזימים – מסננים חמצן מהמים', emoji: '🌊' },
+    { q: 'היכן חיים דגים?', a: 'רק במים (מים מתוקים או מי ים)', emoji: '💧' },
+    { q: 'מה תפקיד הסנפירים?', a: 'מסייעים בכיוון, יציבות ותנועה בתוך המים', emoji: '🏊' },
+    { q: 'מה קשקשים?', a: 'לוחיות קטנות המכסות את גוף הדג ומגינות עליו', emoji: '🛡️' },
+    { q: 'מה שלפוחית השחייה?', a: 'איבר המאפשר לדג לצוף בגובה הרצוי', emoji: '🎈' },
+    { q: 'כמה מינים של דגים ידועים?', a: 'מעל 33,000 מינים!', emoji: '🔢' },
+  ],
+  quiz: [
+    { q: 'כיצד דגים נושמים?', opts: ['בריאות', 'בזימים', 'דרך העור', 'לא נושמים'], ans: 1, exp: 'דגים נושמים בזימים – מסננים חמצן מהמים.' },
+    { q: 'מה תפקיד הסנפירים?', opts: ['נשימה', 'עיכול', 'תנועה ושיווי משקל', 'ראייה'], ans: 2, exp: 'הסנפירים מסייעים לדג לנוע ולשמור על שיווי משקל במים.' },
+    { q: 'האם דג יכול לחיות ביבשה?', opts: ['כן, בקלות', 'לא, הוא חי רק במים', 'כן, אם יש לו ריאות', 'רק בשעות הלילה'], ans: 1, exp: 'דגים חיים אך ורק במים ונושמים בזימים.' },
+    { q: 'מה מגן על גוף הדג?', opts: ['שיער', 'נוצות', 'קשקשים', 'עור קשה'], ans: 2, exp: 'לרוב הדגים יש קשקשים שמגינים על גופם.' },
+    { q: 'כמה מיני דגים ידועים לעולם?', opts: ['כ-1,000', 'כ-10,000', 'מעל 33,000', 'כ-5,000'], ans: 2, exp: 'מדענים גילו מעל 33,000 מינים של דגים!' },
+  ]
+},
+// 5 – דו-חיים
+{
+  emoji: '🐸', name: 'דו-חיים', sub: 'צפרדע, סלמנדרה וטריטון',
+  summary: `
+    <div class="summary-card">
+      <h3>🐸 מחלקת הדו-חיים</h3>
+      <p>צפרדע, סלמנדרה וטריטון – כולם שייכים למחלקת הדו-חיים.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפיינים</h3>
+      <ul>
+        <li>רוב הדו-חיים חיים <strong>בשתי סביבות</strong>: בתחילת חייהם במים, ובבגרות ביבשה</li>
+        <li>עור <strong>דק וחלק</strong> – אין להם קשקשים, נוצות או פרווה. לפעמים הם מפרישים ריר שומר על לחות.</li>
+        <li>הדו-חיים <strong>מתפתחים בדרך של גלגול</strong></li>
+        <li>הראשונים בוקעים ביצים ומתפתחים בתוך המים</li>
+        <li>הבוגרים חיים לרוב ביבשה ונושמים בריאות, בעור ולגם דרך העור</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🔄 מחזור חיי הצפרדע</h3>
+      <ul>
+        <li>הנקבה מטילה ביצים עדינות ושקופות בתוך המים</li>
+        <li>מהביצים בוקעים <strong>ראשנים</strong> – חיים במים ונושמים בזימים</li>
+        <li>הראשן גדל ומתפתח: מצמיחות לו רגליים, מאבד זנב</li>
+        <li>הופך לצפרדע בוגרת – חיה ביבשה ונושמת בריאות</li>
+      </ul>
+      <div class="fact-box">💡 <strong>כדאי לדעת:</strong> הצפרדע מסוגלת גם לנשום דרך עורה!</div>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני דו-חיים', content: null, emoji: '🐸', points: ['חיים בשתי סביבות – מים ויבשה', 'עור דק ולח (לא קשקשים)', 'מתפתחים בגלגול', 'ראשונים: זימים במים. בוגרים: ריאות ביבשה'] },
+    { title: 'מחזור חיי הצפרדע', content: null, emoji: '🔄', points: ['ביצים במים', 'ראשן – חי במים, נושם בזימים', 'גדל ומצמיח רגליים, מאבד זנב', 'צפרדע בוגרת – חיה ביבשה'] },
+    { title: 'דו-חיים בישראל', content: null, emoji: '🌿', points: ['צפרדע ירוקה – נפוצה ביותר', 'אילנית ירוקה – מטפסת על עצים', 'טריטון נקוד', 'סלמנדרה מצויה'] },
+  ],
+  cards: [
+    { q: 'למה קוראים להם דו-חיים?', a: 'חיים בשתי סביבות: ראשית במים, בבגרות ביבשה', emoji: '🔀' },
+    { q: 'במה ראשן של צפרדע נושם?', a: 'בזימים (כמו דגים)', emoji: '💧' },
+    { q: 'במה הצפרדע הבוגרת נושמת?', a: 'בריאות ובעור', emoji: '🫁' },
+    { q: 'מה מאפיין את עור הדו-חיים?', a: 'דק, חלק ולח – ללא קשקשים', emoji: '🤲' },
+    { q: 'מה הסדר של גלגול הצפרדע?', a: 'ביצה → ראשן → צפרדע בוגרת', emoji: '🔄' },
+    { q: 'מתי דו-חיים מתחילים חיים ביבשה?', a: 'בבגרות – לאחר שגדלות לו רגליים ומאבד את הזנב', emoji: '🦵' },
+  ],
+  quiz: [
+    { q: 'מה מאפיין דו-חיים?', opts: ['חיים רק במים', 'חיים בשתי סביבות', 'חיים רק ביבשה', 'טסים'], ans: 1, exp: 'דו-חיים מתחילים חיים במים ועוברים לביבשה בבגרות.' },
+    { q: 'מה ראשן?', opts: ['צפרדע בוגרת', 'שלב גלגול של דו-חיים – חי במים', 'שם של בעל חיים', 'תולעת'], ans: 1, exp: 'ראשן הוא שלב גלגול הצפרדע – חי במים ונושם בזימים.' },
+    { q: 'מה עור הדו-חיים?', opts: ['קשקשים יבשים', 'פרווה עבה', 'דק ולח', 'קשה ועמיד'], ans: 2, exp: 'עור הדו-חיים דק, חלק ולח – הם אפילו יכולים לנשום דרכו.' },
+    { q: 'מי שייך למחלקת הדו-חיים?', opts: ['כריש', 'צב', 'צפרדע', 'ציפור'], ans: 2, exp: 'צפרדע היא דו-חיים. צב הוא זוחל.' },
+    { q: 'כיצד ראשן נושם?', opts: ['ריאות', 'עור', 'זימים', 'מחושים'], ans: 2, exp: 'הראשן חי במים ונושם בזימים, כמו דגים.' },
+  ]
+},
+// 6 – זוחלים
+{
+  emoji: '🦎', name: 'זוחלים', sub: 'נחשים, לטאות, צבים',
+  summary: `
+    <div class="summary-card">
+      <h3>🦎 מחלקת הזוחלים</h3>
+      <p>נחשים, לטאות, צבים ותנינים הם חלק ממחלקת הזוחלים.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפיינים</h3>
+      <ul>
+        <li>רובם נעים בזחילה שגופם צמוד לקרקע</li>
+        <li>עור <strong>יבש</strong> מכוסה <strong>קשקשים</strong> (לא כמו דגים)</li>
+        <li>העור קשוח ואינו מתרחב בקלות, <strong>לכן הם מתנשלים</strong> (עור חדש גדל יותר מתחתיו)</li>
+        <li>הצאצאים מתפתחים בדרך של <strong>ביצים</strong></li>
+        <li><strong>בעלי דם קר</strong> – טמפרטורת הגוף משתנה לפי הסביבה. לכן הם זקוקים לשמש להתחמם לפני שמתחילים את הפעילות.</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🐍 הנחש</h3>
+      <p>כיצד הנחש משיל את עורו? הוא מתחכך באבן או בענף, העור נתפס בהם, הנחש ממשיך לנוע ומסירים ממנו כמו שאנו סירים גרב. הנחש נותר עם עור חדש ומבריק.</p>
+      <div class="fact-box">⚠️ <strong>כל הזוחלים בישראל הם בעלי חיים מוגנים. אסור לפגוע בהם או לקחת אותם הביתה!</strong></div>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני זוחלים', content: null, emoji: '🦎', points: ['עור יבש, קשקשים עוטים', 'בעלי דם קר – זקוקים לשמש', 'ביצים ביבשה עם קליפה גמישה', 'מתנשלים – עור ישן נשיר'] },
+    { title: 'דם קר – מה זה אומר?', content: 'זוחלים הם "מתחרדנים" – טמפרטורת הגוף תלויה בסביבה. לכן הם זקוקים לשמש לחמם גופם לפני הפעילות.', emoji: '☀️', points: ['בוקר – מתחממים בשמש', 'לאחר חימום פעיל', 'קור → לא פעיל', 'חורף → מנוחה עמוקה'] },
+    { title: 'נחשים בישראל', content: null, emoji: '🐍', points: ['צפע המצוי – ארסי! גב ״מצוי״ בצורת כתמים', 'צפע הנחושת – ארסי, גחון ״מציג״ – דמות כישות', 'זאמן אלמוגי אדום – אינו ארסי (מחקה צבע)', 'צבעונים, חרבן, נחש'] },
+    { title: 'הנחש מחליף עור', content: 'הנחש מסיר את עורו הישן ומגלה עור חדש!', emoji: '✨', points: ['מתחכך באבן או בענף', 'העור הישן נתפס', 'הנחש ממשיך לנוע ומחלץ עצמו', 'עור חדש ומבריק מתגלה'] },
+  ],
+  cards: [
+    { q: 'למה זוחלים "מתחרדנים"?', a: 'כי הם בעלי דם קר – טמפרטורת גופם תלויה בסביבה', emoji: '☀️' },
+    { q: 'מה ניתנול?', a: 'התנשלות – הנחש מסיר את עורו הישן ומגלה עור חדש', emoji: '🐍' },
+    { q: 'מה מכסה גוף הזוחלים?', a: 'קשקשים יבשים (שונים מקשקשי דגים)', emoji: '🔶' },
+    { q: 'איפה זוחלים מטילים ביצים?', a: 'ביבשה – ביצים עם קליפה גמישה', emoji: '🥚' },
+    { q: 'האם כל הזוחלים בישראל מוגנים?', a: 'כן! אסור לפגוע בהם או לקחת אותם הביתה', emoji: '🛡️' },
+    { q: 'מה ההבדל בין דו-חיים לזוחלים?', a: 'דו-חיים: עור לח, ביצים במים. זוחלים: עור יבש, ביצים ביבשה', emoji: '⚖️' },
+  ],
+  quiz: [
+    { q: 'מה "מתחרדנים" אצל זוחלים?', opts: ['יש להם דם חם', 'טמפרטורת גופם תלויה בסביבה', 'הם נשמים בזימים', 'הם חיים במים'], ans: 1, exp: 'זוחלים הם בעלי דם קר – טמפרטורת גופם משתנה עם הסביבה.' },
+    { q: 'מה התנשלות?', opts: ['שחייה', 'ביצת נחש', 'החלפת עור ישן בחדש', 'טמפרטורת הגוף'], ans: 2, exp: 'התנשלות – הנחש מסיר את עורו הישן ומגלה עור חדש.' },
+    { q: 'מה מכסה גוף הזוחלים?', opts: ['נוצות', 'שיער', 'עור לח', 'קשקשים יבשים'], ans: 3, exp: 'לזוחלים עור יבש מכוסה קשקשים.' },
+    { q: 'מי מביניהם הוא זוחל?', opts: ['צפרדע', 'נחש', 'יונה', 'דולפין'], ans: 1, exp: 'נחש הוא זוחל. צפרדע – דו-חיים. יונה – עוף. דולפין – יונק.' },
+    { q: 'איפה זוחלים מטילים ביצים?', opts: ['במים', 'ביבשה', 'באוויר', 'אין להם ביצים'], ans: 1, exp: 'זוחלים מטילים ביצים ביבשה, עם קליפה גמישה.' },
+  ]
+},
+// 7 – עופות
+{
+  emoji: '🦅', name: 'עופות', sub: 'ציפורים ועופות',
+  summary: `
+    <div class="summary-card">
+      <h3>🦅 מחלקת העופות</h3>
+      <p>מחלקת העופות מונה כ-9,000 מינים. לא כל עוף יכול לעוף – יש עופות שאיבדו את כושר התעופה, כגון תרנגולות, פינגווין ויען. לבעלי הקטנים הם "ציפורים".</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפיינים</h3>
+      <ul>
+        <li>גוף מכוסה <strong>נוצות</strong></li>
+        <li>מטילים <strong>ביצים קשות</strong></li>
+        <li>הולכים על <strong>שתי רגליים</strong></li>
+        <li>בעלי <strong>מקור</strong></li>
+        <li>בעלי <strong>כנפיים</strong> (למרות שלא כולם מעופפים)</li>
+        <li>רובם <strong>מעופפים</strong></li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🪶 למה משמשות הנוצות?</h3>
+      <ul>
+        <li><strong>נוצות הגוף</strong> – מכסות ומגינות, לשמירה על חום</li>
+        <li><strong>נוצות פלומה</strong> – שומרות על חום גוף האפרוחים</li>
+        <li><strong>נוצות קישוט</strong> – למשיכת בן/בת זוג</li>
+        <li><strong>נוצות התעופה</strong> – עניקות צורה לכנף ומייעלות את המעוף</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני עופות', content: null, emoji: '🦅', points: ['גוף מכוסה נוצות', 'ביצים קשות', '2 רגליים', 'מקור', 'כנפיים (לא כולם מעופפים)'] },
+    { title: 'למה נוצות?', content: null, emoji: '🪶', points: ['נוצות גוף – בידוד, חימום', 'נוצות פלומה – חום גוף אפרוחים', 'נוצות קישוט – למשיכת זוג', 'נוצות תעופה – צורת הכנף'] },
+    { title: 'עוף שאינו מעופף?', content: '"עוף" ו-"ציפור" מילים נרדפות. לא כולם עפים!', emoji: '🐧', points: ['פינגווין – מכנפיו ורגליו שוחה', 'יען מצוי – ציפור גדולה שאינה עפה', 'תרנגולת – גם היא עוף!', 'ג׳ קוראים לקטנים "ציפורים"'] },
+    { title: 'עופות בישראל', content: null, emoji: '🌍', points: ['קטה חולית – שותה בגחון', 'שחרורית – ציפור מהירה', 'לויית כחול – הגדולה', 'פליקן – מלקחת ענקית', 'שרקרק'] },
+  ],
+  cards: [
+    { q: 'מה מכסה את גוף העוף?', a: 'נוצות', emoji: '🪶' },
+    { q: 'מה סוג הביצים של עופות?', a: 'ביצים קשות', emoji: '🥚' },
+    { q: 'מה נוצות פלומה?', a: 'נוצות רכות ששומרות על חום גוף האפרוחים', emoji: '🐣' },
+    { q: 'האם כל העופות מעופפים?', a: 'לא! פינגווין, יען ותרנגולת הם עופות שאינם יכולים לעוף', emoji: '🐧' },
+    { q: 'מה נוצות התעופה?', a: 'נוצות הכנף הגדולות המעניקות לה צורה ומייעלות תעופה', emoji: '✈️' },
+    { q: 'על כמה רגליים הולכים עופות?', a: 'על שתי רגליים', emoji: '🦵' },
+  ],
+  quiz: [
+    { q: 'מה מכסה את גוף העוף?', opts: ['קשקשים', 'שיער', 'נוצות', 'עור חלק'], ans: 2, exp: 'עופות מאופיינים בנוצות המכסות את גופם.' },
+    { q: 'מה סוג ביצי העופות?', opts: ['ביצים רכות', 'ביצים קשות', 'ביצים גמישות', 'ביצים במים'], ans: 1, exp: 'לעופות יש ביצים עם קליפה קשה.' },
+    { q: 'מי מביניהם הוא עוף שאינו מעופף?', opts: ['נשר', 'ינשוף', 'פינגווין', 'שלו'], ans: 2, exp: 'הפינגווין הוא עוף שאינו יכול לעוף – הוא שוחה!' },
+    { q: 'מה תפקיד נוצות הגוף?', opts: ['עיטור', 'קריאת שמחה', 'כיסוי, הגנה ובידוד חום', 'תעופה'], ans: 2, exp: 'נוצות הגוף מכסות ומגינות ושומרות על חום הגוף.' },
+    { q: 'על כמה רגליים הולכים עופות?', opts: ['4', '2', '6', '8'], ans: 1, exp: 'עופות הולכים על שתי רגליים.' },
+  ]
+},
+// 8 – יונקים
+{
+  emoji: '🦁', name: 'יונקים', sub: 'המשפחה שלנו!',
+  summary: `
+    <div class="summary-card">
+      <h3>🦁 מחלקת היונקים</h3>
+      <p>חתול 2 גרם, לווייתן שמשקלו 180 טון, חולד שחי בתחילה באדמה, דולפין שרץ בים ועוד רבים – כולם חלק ממחלקת היונקים.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔍 מאפיינים</h3>
+      <ul>
+        <li>הצאצאים מתפתחים ברחם (פרווה) ו<strong>הוולדות יונקים חלב</strong></li>
+        <li>גוף היונקים מכוסה בשיעור (פרווה)</li>
+        <li>נושמים <strong>באמצעות ריאות</strong></li>
+        <li>לרוב <strong>יש להם אפרכסות</strong></li>
+        <li>לרוב <strong>חי בכל הסביבות</strong></li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>🐬 יונקים מיוחדים</h3>
+      <ul>
+        <li><strong>יונקים ימיים</strong> כמו כן, דולפין – הוא יונק ולא דג! גם ביבשה הוא נושם בריאות.</li>
+        <li><strong>עטלף</strong> – יונק מעופף, היונק היחיד העף.</li>
+        <li><strong>קנגרו, דולפין, ספן סלעים, שפן</strong> – ארמדיל, קנגרו, קנגרו.</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'מאפייני יונקים', content: null, emoji: '🦁', points: ['גוף מכוסה שיער/פרווה', 'לידה חיה ויונקים חלב', 'נושמים בריאות', 'בעלי דם חם', 'לרוב יש אפרכסות'] },
+    { title: 'יונקים מיוחדים', content: null, emoji: '🐬', points: ['דולפין ולוויתן – יונקים ימיים!', 'עטלף – היונק היחיד שעף', 'ארמדיל, קנגרו – יונקים', 'גם אנחנו – בני האדם – יונקים!'] },
+    { title: 'יונקים בסביבות שונות', content: null, emoji: '🌍', points: ['מדבר: גמל חד-דבשתי, שועל פנק', 'קוטב: דוב קוטב – פרווה עבה', 'ים: כן, דולפין, לוויתן', 'אוויר: עטלף'] },
+    { title: 'כיצד יונקים מתרבים?', content: null, emoji: '🐣', points: ['ממלטים גורים חיים (לא ביצים)', 'הנקבה מניקה אותם בחלב', 'ההורים מטפלים בצאצאים', 'תקופת גידול ארוכה'] },
+  ],
+  cards: [
+    { q: 'מה מכסה גוף היונקים?', a: 'שיער או פרווה', emoji: '🦁' },
+    { q: 'מה ייחודי ביונקים לגבי הצאצאים?', a: 'לידה חיה – מולידים גורים, והנקבה מניקה אותם בחלב', emoji: '🍼' },
+    { q: 'האם דולפין הוא יונק?', a: 'כן! דולפין הוא יונק – נושם בריאות, מוליד חיים, מניק', emoji: '🐬' },
+    { q: 'מי הוא היונק היחיד המסוגל לעוף?', a: 'העטלף!', emoji: '🦇' },
+    { q: 'כיצד יונקים נושמים?', a: 'בריאות – אפילו יונקים ימיים כמו דולפין', emoji: '🫁' },
+    { q: 'מה מאפיין בעלי דם חם?', a: 'טמפרטורת גופם קבועה ואינה תלויה בסביבה', emoji: '🌡️' },
+  ],
+  quiz: [
+    { q: 'מה מאפיין יונקים?', opts: ['קשקשים', 'שיער/פרווה ולידה חיה', 'נוצות', 'ביצים קשות'], ans: 1, exp: 'יונקים מאופיינים בשיער/פרווה, לידה חיה והנקה בחלב.' },
+    { q: 'האם דולפין הוא יונק?', opts: ['כן', 'לא, הוא דג', 'כן, אבל רק בים', 'לא, הוא זוחל'], ans: 0, exp: 'דולפין הוא יונק! הוא נושם בריאות, מוליד גורים חיים ומניק.' },
+    { q: 'מי הוא יונק מעופף?', opts: ['ינשוף', 'עורב', 'עטלף', 'תוכי'], ans: 2, exp: 'העטלף הוא היונק היחיד המסוגל לטוס.' },
+    { q: 'כיצד יונקים נושמים?', opts: ['בזימים', 'בריאות', 'דרך העור', 'דרך הפה בלבד'], ans: 1, exp: 'כל היונקים נושמים בריאות, אפילו היונקים הימיים.' },
+    { q: 'מה מאפיין בעלי דם חם?', opts: ['תלויים בשמש', 'טמפרטורת גוף קבועה', 'חיים רק בקוטב', 'ישנים בחורף'], ans: 1, exp: 'בעלי דם חם שומרים על טמפרטורת גוף קבועה ללא תלות בסביבה.' },
+  ]
+},
+// 9 – אקולוגיה
+{
+  emoji: '🌱', name: 'אקולוגיה', sub: 'מערכות יחסים, מזון וגללים',
+  summary: `
+    <div class="summary-card">
+      <h3>🌍 המערכת האקולוגית</h3>
+      <p>הסביבה שלנו היא מערכת אקולוגית. מערכת אקולוגית כוללת את כל היצורים החיים ואת הסביבה שהם חיים בה: <strong>אוויר, מים, חמצן, תמפרטורה ומזון מתאימה</strong>.</p>
+      <p>כל אחד מהיצורים פועל ומתפקד בדרך שלו, וכך המערכות האקולוגיות בכדור הארץ ממשיכות להתקיים.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🌿 מארג המזון</h3>
+      <p>כל בעלי החיים ניזונים ומפרישים. מהזבוב הקטן ועד הלוויתן הגדול – כולם נסגנים בגוף נסגפים ומשאר מפרש החוצה בגללים.</p>
+      <ul>
+        <li><strong>יצרנים</strong> – צמחים מייצרים מזון בעזרת השמש</li>
+        <li><strong>צרכנים ראשוניים</strong> – חרקים אוכלים צמחים</li>
+        <li><strong>צרכנים שניים</strong> – דגים וצפרדעים אוכלים חרקים</li>
+        <li><strong>טורפים</strong> – עופות ודגים גדולים</li>
+        <li><strong>מפרקים</strong> – פטריות, חיידקים מפרקים חומר אורגני</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>💩 חשיבות הגללים בטבע</h3>
+      <p>גללים אינם פסולת אלא <strong>חוליה חיונית</strong> במחזור החיים בכדור הארץ!</p>
+      <ul>
+        <li>יצורים קטנים (חיפושית הזבל) ממלאים תפקיד אקולוגי חיוני</li>
+        <li>הם מפרקים את הגלל – ניזונים, מתרבים ומטילים ביצים</li>
+        <li>פטריות וחייידקים מתרבים בגלל, אוכלים ומפרקים</li>
+        <li>שורשי הצמח קולטים חומרים מהגלל לגדול</li>
+        <li>הצמחים גדלים וכך המחזור ממשיך</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'מה זה אקולוגיה?', content: 'מדע שחוקר את הקשרים בין יצורים חיים ובין הסביבה. כל אחד ממלא תפקיד!', emoji: '🌿', points: ['יצרנים – צמחים', 'צרכנים – בעלי חיים', 'מפרקים – פטריות וחיידקים', 'כולם תלויים זה בזה'] },
+    { title: 'מארג המזון', content: 'שרשרת מזון היא קשר של מי אוכל את מי:', emoji: '🔗', points: ['צמח → חרק → דג → עוף', 'פגיעה בחוליה אחת משפיעה על כולם!', 'לדוגמה: אם כל החרקים נעלמו – מה יקרה לדגים ולעופות?'] },
+    { title: 'גללים – הגיבורים הסודיים', content: 'גללים אינם פסולת! הם חוליה חיונית במחזור הטבע.', emoji: '💩', points: ['חיפושית הזבל – מפרקת גלל', 'פטריות וחיידקים ממשיכים', 'חומרים חוזרים לאדמה', 'צמחים גדלים מהם', 'בלי המפרקים – העולם היה מלא בזבל!'] },
+    { title: 'קשרים בטבע', content: null, emoji: '🌐', points: ['מרווויות – קשר שהועיל לשניהם', 'טורף-נטרף – שרידות המין', 'טפיל – מזיק לאחד', 'כולנו חלק מהרשת!'] },
+  ],
+  cards: [
+    { q: 'מה מערכת אקולוגית?', a: 'כל היצורים החיים באזור אחד, יחד עם הסביבה שהם חיים בה', emoji: '🌍' },
+    { q: 'מה הם יצרנים?', a: 'צמחים – מייצרים מזון בעזרת אור השמש', emoji: '🌱' },
+    { q: 'מה הם מפרקים?', a: 'פטריות, חיידקים וחיות קטנות שמפרקות חומר אורגני ומחזירים חומרים לאדמה', emoji: '🍄' },
+    { q: 'למה גללים חשובים לטבע?', a: 'מפרקים אותם ומחזירים חומרים לאדמה – שורשי הצמחים קולטים אותם לגדול', emoji: '💩' },
+    { q: 'מה שרשרת מזון?', a: 'קשר בין יצורים שמראה מי אוכל את מי', emoji: '🔗' },
+    { q: 'מה חיפושית הזבל?', a: 'חרק שמפרקת גלל – מפרקת חומר אורגני ומחזירת חומרים לאדמה', emoji: '🪲' },
+  ],
+  quiz: [
+    { q: 'מה תפקיד הצמחים במארג המזון?', opts: ['טורפים', 'יצרנים', 'צרכנים', 'מפרקים'], ans: 1, exp: 'צמחים הם יצרנים – מייצרים מזון מאור השמש.' },
+    { q: 'מה המפרקים בטבע?', opts: ['חיות גדולות', 'פטריות וחיידקים', 'צמחים', 'טורפים'], ans: 1, exp: 'פטריות וחיידקים הם מפרקים – מפרקים חומר מת ומחזירים חומרים לאדמה.' },
+    { q: 'מה יקרה אם נסיר מין אחד ממארג המזון?', opts: ['כלום', 'משפיע על כל המערכת', 'רק על הטורפים', 'רק על הצמחים'], ans: 1, exp: 'פגיעה בחוליה אחת במארג המזון משפיעה על כל המערכת האקולוגית.' },
+    { q: 'מה חיפושית הזבל עושה?', opts: ['מאביקה פרחים', 'מפרקת גלל וחומר אורגני', 'טורפת חרקים', 'בונה קן'], ans: 1, exp: 'חיפושית הזבל מפרקת גלל ומחזירה חומרים לאדמה.' },
+    { q: 'מה מבצר יצרן במארג מזון?', opts: ['נמר', 'דשא', 'דג', 'ציפור'], ans: 1, exp: 'צמח (דשא) הוא יצרן – מייצר מזון.' },
+  ]
+},
+// 10 – אדם וסביבה
+{
+  emoji: '🌍', name: 'האדם והסביבה', sub: 'השפעה, שמירה ואחריות',
+  summary: `
+    <div class="summary-card">
+      <h3>🌍 האדם חלק מהסביבה</h3>
+      <p>בני האדם הם חלק מהמערכת האקולוגית. כמו כל בעלי החיים הם זקוקים לסביבה לטובתם ולשרידותם האישית. אבל אנחנו חלק מהמערכת האקולוגית ועלינו לשמור על האיזון ולנהוג באחריות.</p>
+    </div>
+    <div class="summary-card">
+      <h3>🔴 כיצד האדם פוגע בטבע</h3>
+      <ul>
+        <li>הרס בתי גידול – בנייה על שטחי טבע (חיות מאבדות את ביתן)</li>
+        <li>ציד ודיג יתר</li>
+        <li>זיהום – השלכת פסולת ושקיות פלסטיק</li>
+        <li>יצירת זיהום אור</li>
+        <li>הכרזה על שמורות טבע</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>💚 כיצד האדם שומר על הטבע</h3>
+      <ul>
+        <li>הקמת שמורות טבע – אזורים מוגנים מציד ובנייה</li>
+        <li>גרעיני רביייה – מרכזי שיקום לבעלי חיים</li>
+        <li>בניית מסדרונות אקולוגיים</li>
+        <li>חינוך והסברה</li>
+        <li>חקיקה ואכיפה</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>♻️ מה ניתן לעשות?</h3>
+      <ul>
+        <li>לא להאכיל חיות בר</li>
+        <li>לאסוף אשפה ופסולת</li>
+        <li>לדווח על חיות במצוקה (3639*)</li>
+        <li>לא להדליק אש ביער</li>
+        <li>ללכת רק בשבילים מסומנים</li>
+      </ul>
+    </div>
+  `,
+  slides: [
+    { title: 'האדם חלק מהסביבה', content: 'כולנו חיים יחד! האדם תלוי בסביבה, ולכן הוא חייב לשמור עליה.', emoji: '🌍', points: ['מזון, מים, אוויר – הכל מגיע מהטבע', 'פגיעה בטבע = פגיעה בנו', 'יש לנו אחריות לשמור'] },
+    { title: 'כיצד פוגעים בטבע', content: null, emoji: '⚠️', points: ['הרס בתי גידול – בנייה, כבישים', 'ציד ודיג יתר', 'זיהום פסולת ופלסטיק', 'זיהום אור – מבלבל ציפורים ומפריע'] },
+    { title: 'כיצד שומרים על הטבע', content: null, emoji: '💚', points: ['שמורות טבע – אזורים מוגנים', 'גרעיני רבייה – מרכזי שיקום', 'מסדרונות אקולוגיים', 'חינוך והסברה', 'חקיקה ואכיפה'] },
+    { title: 'מה אנחנו יכולים לעשות?', content: 'כל אחד יכול לתרום!', emoji: '✊', points: ['לא להאכיל חיות בר', 'לאסוף אשפה', 'לדווח על חיות בסכנה: 3639*', 'לא לדליק אש', 'ללכת רק בשבילים מסומנים'] },
+  ],
+  cards: [
+    { q: 'מה השפעת הרס בתי גידול?', a: 'חיות מאבדות את ביתן ולפעמים נכחדות', emoji: '🌲' },
+    { q: 'מה מסדרון אקולוגי?', a: 'מעבר בטוח שמחבר שני אזורי טבע ומאפשר לחיות לנוע בביטחה', emoji: '🌉' },
+    { q: 'מה גרעין רבייה?', a: 'מרכז שיקום לבעלי חיים פצועים, שנולדו בשבי', emoji: '🏥' },
+    { q: 'לאן מדווחים על חיה בסכנה?', a: '3639* – טלפון רשות הטבע והגנים', emoji: '📞' },
+    { q: 'למה אסור להאכיל חיות בר?', a: 'כי הן מתרגלות ולא מחפשות מזון בטבע, ועלולות להתקרב לאנשים', emoji: '🚫' },
+    { q: 'מה פגיעה ממאכלי פסולת ים?', a: 'בעלי חיים בולעים פלסטיק ומתים, מערכות אקולוגיות נפגעות', emoji: '🐢' },
+  ],
+  quiz: [
+    { q: 'מה מסדרון אקולוגי?', opts: ['מנהרת מכוניות', 'מעבר בטוח לבעלי חיים', 'גן ציבורי', 'שמורת טבע'], ans: 1, exp: 'מסדרון אקולוגי מחבר שני אזורי טבע ומאפשר לחיות לנוע בבטחה.' },
+    { q: 'לאן מדווחים על חיה בסכנה?', opts: ['100', '101', '3639*', '112'], ans: 2, exp: '3639* הוא מספר רשות הטבע והגנים לדיווח על חיות בסכנה.' },
+    { q: 'מה הנזק של זיהום אור?', opts: ['מבלבל ציפורים', 'מחמם את הים', 'מייבש את הקרקע', 'לא מזיק'], ans: 0, exp: 'זיהום אור מבלבל ציפורים ועוד בעלי חיים המשתמשים בחושך לניווט.' },
+    { q: 'מה ניתן לעשות כדי לשמור על הטבע?', opts: ['להאכיל חיות בר', 'לאסוף אשפה ולדווח', 'לבנות בשמורות', 'לצוד'], ans: 1, exp: 'אחת הפעולות הפשוטות היא לאסוף אשפה ולדווח על חיות בסכנה.' },
+    { q: 'מה הבעיה בהאכלת חיות בר?', opts: ['הן אוכלות יותר מדי', 'מתרגלות ומאבדות יכולת ציד עצמאי', 'גורם להן לגדול מהר', 'לא מזיק'], ans: 1, exp: 'חיות בר שמתרגלות לאוכל אדם מאבדות עצמאות ועלולות להיות מסוכנות.' },
+  ]
+},
+// 11 – חידון כללי
+{
+  emoji: '🏆', name: 'חידון כללי', sub: '15 שאלות על כל החומר',
+  summary: `
+    <div class="summary-card" style="border-right-color: var(--amber);">
+      <h3>🏆 חידון כללי – על כל החומר</h3>
+      <p>חידון זה מכסה את כל נושאי היחידה: מיון בעלי חיים, חסרי חוליות, חרקים, עכבישנים, דגים, דו-חיים, זוחלים, עופות, יונקים, אקולוגיה והאדם והסביבה.</p>
+    </div>
+    <div class="summary-card">
+      <h3>📋 נושאי החידון</h3>
+      <ul>
+        <li>מיון לבעלי חוליות וחסרי חוליות</li>
+        <li>הבדלים בין חרקים לעכבישנים</li>
+        <li>עור הדו-חיים ונשימה</li>
+        <li>התאמות בהתנהגות ובגוף</li>
+        <li>תפקיד המפרקים במערכת האקולוגית</li>
+        <li>פחמן דו-חמצני ואלמוגים</li>
+        <li>התאמות לסביבות קיצון</li>
+        <li>קרומי שחייה בעופות</li>
+        <li>עור הזוחלים ואורח חייהם</li>
+        <li>נשימת דגים בזימים</li>
+        <li>פעולות חיוביות של האדם לטבע</li>
+        <li>משמעות "צרכנים" בטבע</li>
+      </ul>
+      <div class="fact-box">💡 <strong>טיפ:</strong> לחץ על "מבחן" כדי להתחיל את החידון המלא עם 15 שאלות!</div>
+    </div>
+  `,
+  slides: [
+    { title: 'חידון כללי – מוכנים?', content: '15 שאלות על כל החומר! עברת על כל הנושאים? הגיע הזמן לבדוק את עצמך.', emoji: '🏆', points: ['מיון בעלי חיים', 'חרקים ועכבישנים', 'דגים, דו-חיים, זוחלים, עופות, יונקים', 'אקולוגיה ואדם וסביבה'] },
+    { title: 'שאלות מיון ומאפיינים', content: 'זכור את ההבדלים המרכזיים:', emoji: '🔍', points: ['בעלי חוליות: עמוד שדרה פנימי', 'חרקים: 6 רגליים, 3 חלקים', 'עכבישנים: 8 רגליים, 2 חלקים', 'זוחלים: עור יבש, קשקשים, ביצים ביבשה'] },
+    { title: 'שאלות אקולוגיה', content: 'זכור את הקשרים בטבע:', emoji: '🌿', points: ['מפרקים: מחזירים חומרים לאדמה', 'CO₂ → מחמצן מים → פוגע באלמוגים', 'שמורות טבע: שמירה על מגוון מינים', 'צרכנים: לא מייצרים מזון בעצמם'] },
+    { title: 'שאלות התאמות', content: 'כיצד בעלי חיים מסתגלים לסביבתם?', emoji: '🌡️', points: ['שועל פנק: אוזניים גדולות לפליטת חום', 'פינגווין: מצטופף עם הקבוצה = התאמה בהתנהגות', 'קרומי שחייה: דחיפת מים ביעילות', 'עור דו-חיים: נשימה דרך העור'] },
+  ],
+  cards: [
+    { q: 'מה מבדיל בעלי חוליות מחסרי חוליות?', a: 'קיומו של שלד פנימי הכולל עמוד שדרה', emoji: '🦴' },
+    { q: 'מה ההבדל בין חרק לעכביש?', a: 'חרק: 6 רגליים, 3 חלקי גוף. עכביש: 8 רגליים, 2 חלקי גוף', emoji: '⚖️' },
+    { q: 'למה עור הדו-חיים חייב להישאר לח?', a: 'כדי לאפשר נשימה דרך העור בנוסף לריאות', emoji: '🐸' },
+    { q: 'מה תפקיד המפרקים בטבע?', a: 'מפרקים שאריות יצורים ומחזירים חומרים חיוניים לאדמה', emoji: '🍄' },
+    { q: 'כיצד CO₂ פוגע בים?', a: 'מחמצן את המים ופוגע בבניית שלד האלמוגים והצדפות', emoji: '🪸' },
+    { q: 'מה צרכן בטבע?', a: 'יצור שאינו מייצר מזון בעצמו וחייב לאכול יצורים אחרים', emoji: '🌿' },
+  ],
+  quiz: [
+    { q: 'מהו הקריטריון העיקרי למיון לבעלי חוליות וחסרי חוליות?', opts: ['יכולת לחיות ביבשה ובמים', 'מספר הרגליים', 'סוג כיסוי הגוף', 'קיומו של שלד פנימי הכולל עמוד שדרה'], ans: 3, exp: 'המאפיין המבדיל הוא קיומו או היעדרו של שלד פנימי עם עמוד שדרה.' },
+    { q: 'מה מבדיל בין חרקים לעכבישנים?', opts: ['לחרקים שלד פנימי', 'חרקים נושמים בריאות', 'לחרקים 6 רגליים ו-3 חלקים, לעכבישנים 8 רגליים ו-2 חלקים', 'רק חרקים חיים ביבשה'], ans: 2, exp: 'חרקים: 6 רגליים, 3 חלקי גוף. עכבישנים: 8 רגליים, 2 חלקי גוף.' },
+    { q: 'מדוע עור הדו-חיים חייב להישאר לח?', opts: ['לשינוי צבע', 'להקלה בשחייה', 'למניעת התחממות', 'לאפשר נשימה דרך העור בנוסף לריאות'], ans: 3, exp: 'עור הדו-חיים הדק מאפשר נשימה דרך העור – חיונית להישרדותם.' },
+    { q: 'הצטופפות הפינגווינים בסופה היא דוגמה ל:', opts: ['מיון טבעי', 'השפעת האדם', 'התאמה במבנה הגוף', 'התאמה בהתנהגות'], ans: 3, exp: 'הצטופפות כקבוצה היא התנהגות שנרכשה להתאמה לסביבה קרה.' },
+    { q: 'מה תפקיד המפרקים (חיידקים ופטריות)?', opts: ['מקור מזון לצמחאונים', 'ייצור חמצן', 'טריפת חלשים', 'פירוק שאריות והחזרת חומרים לאדמה'], ans: 3, exp: 'המפרקים מפרקים חומר אורגני ומחזירים חומרים חיוניים לקרקע.' },
+    { q: 'כיצד CO₂ גבוה משפיע על הים?', opts: ['מוריד טמפרטורה', 'מחמצן המים ופוגע בשלד האלמוגים', 'מגדיל מליחות', 'מעודד גידול אלמוגים'], ans: 1, exp: 'CO₂ מחמצן את מי הים ופוגע בצדפות ואלמוגים הבונים שלד מסידן.' },
+    { q: 'מה מסייע לשועל הפנק לשרוד בחום?', opts: ['אוזניים גדולות הפולטות חום', 'שומן עבה', 'שחייה למים', 'פרווה לבנה'], ans: 0, exp: 'אפרכסות האוזן הגדולות של שועל הפנק פולטות חום גוף עודף אל הסביבה.' },
+    { q: 'מה תפקיד קרומי השחייה בעופות מים?', opts: ['הגדלת שטח הרגל לדחיפת מים', 'הליכה על המים', 'חימום כפות הרגליים', 'הגנה מסלעים'], ans: 0, exp: 'קרומי השחייה מגדילים את שטח הרגל ומאפשרים דחיפת מים ביעילות.' },
+    { q: 'מה נכון לגבי עור הזוחלים?', opts: ['רך וגמיש כיונקים', 'מוחלף כל יום', 'חייב להיות לח', 'יבש ומכוסה קשקשים, מונע איבוד נוזלים'], ans: 3, exp: 'עור הזוחלים יבש וקשקשי, מה שמאפשר להם לחיות ביבשה ללא איבוד נוזלים.' },
+    { q: 'כיצד דגים קולטים חמצן מהמים?', opts: ['דרך הקשקשים', 'מפירוק מולקולות מים', 'מים נכנסים בפה, עוברים על הזימים, חמצן נספג בדם', 'עולים לפני השטח'], ans: 2, exp: 'המים נכנסים בפה, עוברים על פני הזימים – שם נספג החמצן אל הדם.' },
+    { q: 'מדוע חשוב להקים שמורות טבע?', opts: ['להגדיל פסולת אורגנית', 'להפוך חיות לחיות מחמד', 'למנוע פגיעה במגוון המינים ולשמור על שיווי המשקל', 'למנוע כניסת חיות לערים'], ans: 2, exp: 'שמורות טבע מגנות על מגוון המינים ושומרות על שיווי המשקל האקולוגי.' },
+    { q: 'איזו פעולה נחשבת לחיובית לטבע?', opts: ['חומרי הדברה', 'מעברים אקולוגיים מעל כבישים', 'בניית ערים על שטחים פתוחים', 'ייבוש נחלים'], ans: 1, exp: 'מעברים אקולוגיים מאפשרים לבעלי חיים לחצות כבישים בבטחה.' },
+    { q: 'מה מאפיין זוחלים מבחינת עור ורבייה?', opts: ['עור יבש, קשקשים, ביצים בקליפה גמישה', 'נוצות ודם חם', 'עור לח, ביצים במים', 'התנשלות כדי להפוך לצפרדע'], ans: 0, exp: 'זוחלים: עור יבש מכוסה קשקשים, ביצים ביבשה עם קליפה גמישה.' },
+    { q: 'מדוע יצורים בטבע נקראים "צרכנים"?', opts: ['קונים מזון', 'אינם יכולים לייצר מזון ואוכלים יצורים אחרים', 'מייצרים מזון מהשמש', 'צורכים חמצן'], ans: 1, exp: 'צרכנים הם בעלי חיים שאינם מייצרים מזון בעצמם ומסתמכים על אחרים.' },
+    { q: 'מדוע חשוב לשמור על המפרקים בטבע?', opts: ['מקור מזון לציפורים', 'מחזירים חומרים מפסולת לקרקע לשימוש הצמחים', 'מייצרים חמצן', 'טורפי יונקים גדולים'], ans: 1, exp: 'בלי המפרקים, חומרים לא יחזרו לאדמה והצמחים לא יוכלו לגדול.' },
+  ]
+}
+];
+
+// ══════════════════════════════════════
+// APP LOGIC
+// ══════════════════════════════════════
+let currentTopic = null;
+let currentSlide = 0;
+let currentQuiz = { questions: [], currentQ: 0, score: 0 };
+let mode = 'summary';
+
+function goHome() {
+  document.getElementById('home').style.display = '';
+  document.getElementById('topic-page').style.display = 'none';
+  document.getElementById('backBtn').classList.remove('visible');
+}
+
+function openTopic(idx) {
+  currentTopic = TOPICS[idx];
+  currentSlide = 0;
+  mode = 'summary';
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('topic-page').style.display = 'block';
+  document.getElementById('backBtn').classList.add('visible');
+
+  document.getElementById('topicEmoji').textContent = currentTopic.emoji;
+  document.getElementById('topicTitle').textContent = currentTopic.name;
+  document.getElementById('topicSub').textContent = currentTopic.sub;
+
+  // Reset tabs
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.mode-tab')[0].classList.add('active');
+  document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-summary').classList.add('active');
+
+  buildSummary();
+  buildSlides();
+  buildCards();
+  buildQuiz();
+  window.scrollTo(0,0);
+}
+
+function switchMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + m).classList.add('active');
+}
+
+// ─── SUMMARY ───
+function buildSummary() {
+  document.getElementById('panel-summary').innerHTML = currentTopic.summary;
+}
+
+// ─── SLIDES ───
+function buildSlides() {
+  const t = currentTopic;
+  let html = '<div class="slide-container">';
+  t.slides.forEach((s, i) => {
+    html += `<div class="slide ${i===0?'active':''}" data-idx="${i}">`;
+    html += `<div class="slide-num">שקופית ${i+1} מתוך ${t.slides.length}</div>`;
+    html += `<h3>${s.title}</h3>`;
+    if (s.content) html += `<p>${s.content}</p>`;
+    if (s.points) {
+      html += '<ul>';
+      s.points.forEach(p => html += `<li>${p}</li>`);
+      html += '</ul>';
+    }
+    html += `<div class="slide-emoji">${s.emoji}</div>`;
+    html += '</div>';
+  });
+  html += '</div>';
+  html += '<div class="slide-nav">';
+  html += `<button class="slide-btn" id="prevSlide" onclick="moveSlide(-1)" disabled>→ הקודמת</button>`;
+  html += `<span class="slide-progress" id="slideNum">1 / ${t.slides.length}</span>`;
+  html += `<button class="slide-btn" id="nextSlide" onclick="moveSlide(1)">הבאה ←</button>`;
+  html += '</div>';
+  html += '<div class="progress-dots" id="slideDots">';
+  t.slides.forEach((_, i) => html += `<div class="pdot ${i===0?'active':''}" onclick="goToSlide(${i})"></div>`);
+  html += '</div>';
+  document.getElementById('panel-slides').innerHTML = html;
+  currentSlide = 0;
+}
+
+function moveSlide(dir) {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.pdot');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide += dir;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  document.getElementById('slideNum').textContent = `${currentSlide+1} / ${slides.length}`;
+  document.getElementById('prevSlide').disabled = currentSlide === 0;
+  document.getElementById('nextSlide').disabled = currentSlide === slides.length - 1;
+}
+
+function goToSlide(idx) {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.pdot');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = idx;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  document.getElementById('slideNum').textContent = `${idx+1} / ${slides.length}`;
+  document.getElementById('prevSlide').disabled = idx === 0;
+  document.getElementById('nextSlide').disabled = idx === slides.length - 1;
+}
+
+// ─── CARDS ───
+function buildCards() {
+  const cards = currentTopic.cards;
+  let html = '<div class="flashcards-grid">';
+  cards.forEach((c, i) => {
+    html += `<div class="flip-card" id="fc${i}" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="q-emoji">${c.emoji}</div>
+          <div class="q-text">${c.q}</div>
+          <div class="flip-hint">לחץ להפוך 👆</div>
+        </div>
+        <div class="flip-back">
+          <div class="a-text">${c.a}</div>
+          <div class="flip-hint">לחץ שוב להחזיר</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('panel-cards').innerHTML = html;
+}
+
+// ─── QUIZ ───
+function buildQuiz() {
+  const qs = currentTopic.quiz;
+  currentQuiz = { questions: qs, currentQ: 0, score: 0 };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const panel = document.getElementById('panel-quiz');
+  const q = currentQuiz.questions[currentQuiz.currentQ];
+  const total = currentQuiz.questions.length;
+  const pct = (currentQuiz.currentQ / total) * 100;
+  const letters = ['א', 'ב', 'ג', 'ד'];
+
+  let html = `
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <span class="quiz-progress">שאלה ${currentQuiz.currentQ + 1} מתוך ${total}</span>
+        <span class="quiz-score-badge">ניקוד: ${currentQuiz.score} / ${total}</span>
+      </div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <div class="question-card">
+        <div class="q-num">שאלה ${currentQuiz.currentQ + 1}</div>
+        <div class="question-text">${q.q}</div>
+        <div class="options">`;
+  q.opts.forEach((opt, i) => {
+    html += `<button class="option-btn" onclick="answerQ(${i})">
+      <span class="option-letter">${letters[i]}</span>
+      ${opt}
+    </button>`;
+  });
+  html += `</div>
+        <div class="feedback-box" id="feedbackBox"></div>
+        <button class="next-q-btn" id="nextQBtn" onclick="nextQuestion()">${currentQuiz.currentQ < total-1 ? 'השאלה הבאה ←' : 'ראה תוצאות'}</button>
+      </div>
+    </div>
+    <div class="quiz-results" id="quizResults"></div>`;
+  panel.innerHTML = html;
+}
+
+function answerQ(i) {
+  const q = currentQuiz.questions[currentQuiz.currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  const correct = q.ans === i;
+  if (correct) currentQuiz.score++;
+  btns[i].classList.add(correct ? 'correct' : 'wrong');
+  btns[q.ans].classList.add('correct');
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback-box show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.textContent = correct ? ('✅ נכון! ' + q.exp) : ('❌ לא נכון. ' + q.exp);
+  document.getElementById('nextQBtn').classList.add('visible');
+}
+
+function nextQuestion() {
+  const total = currentQuiz.questions.length;
+  currentQuiz.currentQ++;
+  if (currentQuiz.currentQ >= total) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  const panel = document.getElementById('panel-quiz');
+  const s = currentQuiz.score;
+  const t = currentQuiz.questions.length;
+  const pct = Math.round((s/t)*100);
+  let emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '📚';
+  let msg = pct >= 80 ? 'מעולה! שולט בחומר!' : pct >= 60 ? 'טוב! יש עוד מקום לשיפור' : 'כדאי לחזור על החומר';
+  panel.innerHTML = `
+    <div class="quiz-results show">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-title">${msg}</div>
+      <div class="result-score">${s} מתוך ${t} | ${pct}%</div>
+      <button class="retry-btn" onclick="buildQuiz(); document.getElementById('panel-quiz').scrollIntoView()">נסה שוב 🔄</button>
+    </div>`;
+}
+</script>
+</body>
+</html>
